@@ -72,7 +72,7 @@ def randomColour():
     rng = 50
 
     for i in range(0, 3):
-        rgb[i] = rgb[i] + random.randint(0, rng) - 25
+        rgb[i] = rgb[i] + random.randint(0, 2*rng) - rng
 
     h = "#" + hex(1 << 24 | rgb[0] << 16 | rgb[1] << 8 | rgb[2])[3:]
 
