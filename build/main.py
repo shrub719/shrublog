@@ -1,4 +1,4 @@
-import sys, markdown
+import sys, markdown, random
 from pathlib import Path
 
 POST_TEMPLATE_PATH  = Path("./build/post_template.html")
@@ -67,7 +67,54 @@ def patch_script(manifest, posts_dir):
     script_path.write_text(patched_script, encoding="utf-8")
 
 
-def create_manifest(posts, output_dir, posts_dir):
+def randomColour():
+    rgb = [60, 179, 113]
+    rng = 50
+
+    for i in range(0, 3):
+        rgb[i] = rgb[i] + random.randint(0, rng) - 25
+
+    h = "#" + hex(1 << 24 | rgb[0] << 16 | rgb[1] << 8 | rgb[2])[3:]
+
+    return f""" style="color: {h}\""""
+
+
+def generate_index(posts, posts_dir):
+    index_path = (posts_dir / "index.html")
+    index = index_path.read_text(encoding="utf-8")
+    post_item = """            <div class="post-item{private}{hidden}">
+                <h2><a href="./{id}"{style}>{title}</a></h2>
+                <p>{subtitle}</p>
+                <p class="date">{date}</p>
+            </div>
+
+"""
+    
+    posts.sort(reverse=True, key=lambda x: x[3])    # TODO?
+
+    post_list = ""
+
+    for post in posts:
+        post_list = post_list + post_item.format(
+            id = post[0],
+            title = post[1],
+            subtitle = post[2],
+            date = post[3],
+            private = " private-post" if post[4] else "",
+            hidden = " hidden-post" if post[5] else "",
+            style = randomColour() if not (post[4] or post[5]) else ""
+        )
+
+    post_list = post_list[:-2]
+
+    patched_index = index.replace("INSERT_POSTS_HERE", post_list)
+
+    index_path.write_text(patched_index, encoding="utf-8")
+
+    print("generated index")
+
+
+def generate_manifest(posts, output_dir, posts_dir):
     manifest_item = """  {{
     "id": "{id}",
     "title": "{title}",
@@ -93,7 +140,7 @@ def create_manifest(posts, output_dir, posts_dir):
 
     (output_dir / "manifest.json").write_text(manifest, encoding="utf-8")
 
-    print("created manifest")
+    print("generated manifest")
 
     patch_script(manifest, posts_dir)
     
@@ -140,7 +187,8 @@ def build(source_dir, output_dir, is_dev):
 
             posts.append(convert_post(file, posts_dir, post_template, head, private=True))
 
-    create_manifest(posts, output_dir, posts_dir)
+    # generate_manifest(posts, output_dir, posts_dir)
+    generate_index(posts, posts_dir)
 
 
 if __name__ == "__main__":
