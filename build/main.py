@@ -67,10 +67,11 @@ def patch_script(manifest, posts_dir):
     script_path.write_text(patched_script, encoding="utf-8")
 
 
-def randomColour():
+def id_colour(id):
     rgb = [60, 179, 113]
     rng = 50
 
+    random.seed(id)
     for i in range(0, 3):
         rgb[i] = rgb[i] + random.randint(0, 2*rng) - rng
 
@@ -102,7 +103,7 @@ def generate_index(posts, posts_dir):
             date = post[3],
             private = " private-post" if post[4] else "",
             hidden = " hidden-post" if post[5] else "",
-            style = randomColour() if not (post[4] or post[5]) else ""
+            style = id_colour(post[0]) if not (post[4] or post[5]) else ""
         )
 
     post_list = post_list[:-2]
