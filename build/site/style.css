@@ -72,6 +72,10 @@ div.post {
     }
 
     blockquote {
+        h2 {
+            text-indent: 0;
+        }
+
         p {
             text-indent: 0;
             color: var(--hint);
