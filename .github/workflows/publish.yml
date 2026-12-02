@@ -67,7 +67,7 @@ jobs:
         uses: bcomnes/deploy-to-neocities@v3
         with:
           api_key: ${{ secrets.NEO_TOKEN }}
-          cleanup: true                     # set to false maybe?
+          cleanup: false
           neocities_supporter: false
           preview_before_deploy: true
           dist_dir: ./neo
