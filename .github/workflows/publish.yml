@@ -60,10 +60,10 @@ jobs:
 
       - name: Deploy to neocities
         uses: bcomnes/deploy-to-neocities@v3
-          with:
-            api-key: ${{ secrets.NEO_TOKEN }}
-            cleanup: false
-            neocities_supporter: false
-            preview_before_deploy: true
-            dist_dir: ./shrublog
+        with:
+          api-key: ${{ secrets.NEO_TOKEN }}
+          cleanup: false
+          neocities_supporter: false
+          preview_before_deploy: true
+          dist_dir: ./shrublog
 
