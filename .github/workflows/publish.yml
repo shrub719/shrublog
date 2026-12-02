@@ -60,14 +60,14 @@ jobs:
 
       - name: Prepare for neocities deployment
         run: |
-          mkdir -p ./neo/shrublog
+          mkdir ./neo
           mv ./shrublog ./neo/shrublog
 
       - name: Deploy to neocities
         uses: bcomnes/deploy-to-neocities@v3
         with:
           api_key: ${{ secrets.NEO_TOKEN }}
-          cleanup: false
+          cleanup: true                     # set to false maybe?
           neocities_supporter: false
           preview_before_deploy: true
           dist_dir: ./neo
