@@ -58,6 +58,11 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+      - name: Prepare for neocities deployment
+        run: |
+          mkdir -p ./neo/shrublog
+          mv ./shrublog ./neo/shrublog
+
       - name: Deploy to neocities
         uses: bcomnes/deploy-to-neocities@v3
         with:
@@ -65,5 +70,5 @@ jobs:
           cleanup: false
           neocities_supporter: false
           preview_before_deploy: true
-          dist_dir: ./shrublog
+          dist_dir: ./neo
 
