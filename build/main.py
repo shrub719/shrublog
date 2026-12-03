@@ -1,6 +1,7 @@
 import sys, markdown, random
 from pathlib import Path
 
+INDEX_TEMPLATE_PATH = Path("./build/index_template.html")
 POST_TEMPLATE_PATH  = Path("./build/post_template.html")
 HEAD_PATH = Path("./build/head.html")
 FOOTER_PATH = Path("./build/footer.html")
@@ -17,7 +18,7 @@ MD_CONFIG = {
 }
 
 
-def convert_post(file, posts_dir, post_template, head, footer, private=False, hidden=False):
+def generate_post(file, posts_dir, post_template, head, footer, private=False, hidden=False):
     lines = file.read_text(encoding="utf-8").splitlines(keepends=True)
     
     id = file.stem
@@ -57,18 +58,6 @@ def convert_post(file, posts_dir, post_template, head, footer, private=False, hi
     return id, title, subtitle, date, private, hidden
 
 
-def clean_string(s):
-    return s.replace("\"", "&quot;").replace("\\", "&#92;")
-
-
-def patch_script(manifest, posts_dir):
-    script_path = (posts_dir / "script.js")
-    script = script_path.read_text(encoding="utf-8")
-
-    patched_script = script.replace("INSERT_MANIFEST_HERE", manifest)
-    script_path.write_text(patched_script, encoding="utf-8")
-
-
 def id_colour(id):
     rgb = [60, 179, 113]
     rng = 50
@@ -83,8 +72,7 @@ def id_colour(id):
 
 
 def generate_index(posts, posts_dir, head, footer):
-    index_path = (posts_dir / "index.html")
-    index = index_path.read_text(encoding="utf-8")
+    index = INDEX_TEMPLATE_PATH.read_text(encoding="utf-8")
     post_item = """            <div class="post-item{private}{hidden}">
                 <h2><a href="./{id}"{style}>{title}</a></h2>
                 <p>{subtitle}</p>
@@ -110,48 +98,15 @@ def generate_index(posts, posts_dir, head, footer):
 
     post_list = post_list[:-2]
 
-    patched_index = index.format(
+    html = index.format(
         posts=post_list,
         head=head,
         footer=footer
     )
 
-    index_path.write_text(patched_index, encoding="utf-8")
+    (posts_dir / "index.html").write_text(html, encoding="utf-8")
 
     print("generated index")
-
-
-def generate_manifest(posts, output_dir, posts_dir):
-    manifest_item = """  {{
-    "id": "{id}",
-    "title": "{title}",
-    "subtitle": "{subtitle}",
-    "date": "{date}",
-    "private": {private},
-    "hidden": {hidden}
-  }},\n"""
-
-    manifest = "[\n"
-
-    for post in posts:
-        manifest = manifest + manifest_item.format(
-            id = post[0],
-            title=clean_string(post[1]),
-            subtitle=clean_string(post[2]),
-            date=post[3],
-            private="true" if post[4] else "false",
-            hidden="true" if post[5] else "false"
-        )
-
-    manifest = manifest[:-2] + "\n]"
-
-    (output_dir / "manifest.json").write_text(manifest, encoding="utf-8")
-
-    print("generated manifest")
-
-    patch_script(manifest, posts_dir)
-    
-    print("patched script")
 
 
 def build(source_dir, output_dir, is_dev):
@@ -179,13 +134,13 @@ def build(source_dir, output_dir, is_dev):
         if file.suffix != ".md" or not file.is_file():
             continue
 
-        posts.append(convert_post(file, posts_dir, post_template, head, footer))
+        posts.append(generate_post(file, posts_dir, post_template, head, footer))
 
     for file in source_hidden.iterdir():
         if file.suffix != ".md" or not file.is_file():
             continue
 
-        post = convert_post(file, posts_dir, post_template, head, footer, hidden=True)
+        post = generate_post(file, posts_dir, post_template, head, footer, hidden=True)
         if is_dev: posts.append(post)
 
     if is_dev:
@@ -193,9 +148,8 @@ def build(source_dir, output_dir, is_dev):
             if file.suffix != ".md" or not file.is_file():
                 continue
 
-            posts.append(convert_post(file, posts_dir, post_template, head, footer, private=True))
+            posts.append(generate_post(file, posts_dir, post_template, head, footer, private=True))
 
-    # generate_manifest(posts, output_dir, posts_dir)
     generate_index(posts, posts_dir, head, footer)
 
 
