@@ -1,0 +1,22 @@
+<pre class="dog">
+ ^
+/ <span id="eye">o</span>`--,  
+  /--  
+</pre>
+
+<script>
+    const sleep = ms => new Promise(res => setTimeout(res, ms));
+
+    async function blink() {
+        while (true) {
+            eye.textContent = "o";
+            await sleep(4000 + Math.random() * 4000);
+            eye.textContent = "—";
+            await sleep(150);
+        }
+    }
+
+    const eye = document.getElementById("eye");
+    blink();
+</script>
+

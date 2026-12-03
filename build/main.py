@@ -3,6 +3,7 @@ from pathlib import Path
 
 POST_TEMPLATE_PATH  = Path("./build/post_template.html")
 HEAD_PATH = Path("./build/head.html")
+FOOTER_PATH = Path("./build/footer.html")
 
 MD_EXT = [
     "extra"
@@ -16,7 +17,7 @@ MD_CONFIG = {
 }
 
 
-def convert_post(file, posts_dir, post_template, head, private=False, hidden=False):
+def convert_post(file, posts_dir, post_template, head, footer, private=False, hidden=False):
     lines = file.read_text(encoding="utf-8").splitlines(keepends=True)
     
     id = file.stem
@@ -42,7 +43,8 @@ def convert_post(file, posts_dir, post_template, head, private=False, hidden=Fal
         title=title, 
         subtitle=subtitle, 
         date=date,
-        body=body_html
+        body=body_html,
+        footer=footer
     )
 
     post_dir = posts_dir / id
@@ -80,7 +82,7 @@ def id_colour(id):
     return f""" style="color: {h}\""""
 
 
-def generate_index(posts, posts_dir):
+def generate_index(posts, posts_dir, head, footer):
     index_path = (posts_dir / "index.html")
     index = index_path.read_text(encoding="utf-8")
     post_item = """            <div class="post-item{private}{hidden}">
@@ -108,7 +110,11 @@ def generate_index(posts, posts_dir):
 
     post_list = post_list[:-2]
 
-    patched_index = index.replace("INSERT_POSTS_HERE", post_list)
+    patched_index = index.format(
+        posts=post_list,
+        head=head,
+        footer=footer
+    )
 
     index_path.write_text(patched_index, encoding="utf-8")
 
@@ -164,6 +170,7 @@ def build(source_dir, output_dir, is_dev):
 
     post_template = POST_TEMPLATE_PATH.read_text(encoding="utf-8")
     head = HEAD_PATH.read_text(encoding="utf-8")
+    footer = FOOTER_PATH.read_text(encoding="utf-8")
     
     posts = []
     print("converting posts:")
@@ -172,13 +179,13 @@ def build(source_dir, output_dir, is_dev):
         if file.suffix != ".md" or not file.is_file():
             continue
 
-        posts.append(convert_post(file, posts_dir, post_template, head))
+        posts.append(convert_post(file, posts_dir, post_template, head, footer))
 
     for file in source_hidden.iterdir():
         if file.suffix != ".md" or not file.is_file():
             continue
 
-        post = convert_post(file, posts_dir, post_template, head, hidden=True)
+        post = convert_post(file, posts_dir, post_template, head, footer, hidden=True)
         if is_dev: posts.append(post)
 
     if is_dev:
@@ -186,10 +193,10 @@ def build(source_dir, output_dir, is_dev):
             if file.suffix != ".md" or not file.is_file():
                 continue
 
-            posts.append(convert_post(file, posts_dir, post_template, head, private=True))
+            posts.append(convert_post(file, posts_dir, post_template, head, footer, private=True))
 
     # generate_manifest(posts, output_dir, posts_dir)
-    generate_index(posts, posts_dir)
+    generate_index(posts, posts_dir, head, footer)
 
 
 if __name__ == "__main__":

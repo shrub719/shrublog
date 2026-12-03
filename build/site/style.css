@@ -19,6 +19,11 @@ body {
     background-color: var(--black);
     color: var(--text);
     font-family: var(--body);
+
+    background-size: 40px 40px;
+    background-image:
+        linear-gradient(to right, var(--grey) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grey) 1px, transparent 1px);
 }
 
 h1, h2, h3 {
@@ -223,6 +228,19 @@ div.post-list {
 
     div.hidden-post a {
         color: var(--aqua);
+    }
+}
+
+pre.dog {
+    position: fixed;
+    bottom: 0px;
+    left: 25px;
+    font-family: var(--code);
+    font-size: 32px;
+    display: none;
+
+    @media only screen and (min-width: 1000px) {
+        display: block;
     }
 }
 
