@@ -2,6 +2,9 @@ import sys, markdown, random
 from pathlib import Path
 
 INDEX_TEMPLATE_PATH = Path("./build/index_template.html")
+ERR_TEMPLATE_PATH = Path("./build/404_template.html")   # note: doesn't work on neocities
+# i should make a notfound page for .github.io
+# remember to copy it to 404.html AND not_found.html
 POST_TEMPLATE_PATH  = Path("./build/post_template.html")
 HEAD_PATH = Path("./build/head.html")
 FOOTER_PATH = Path("./build/footer.html")
@@ -69,6 +72,18 @@ def id_colour(id):
     h = "#" + hex(1 << 24 | rgb[0] << 16 | rgb[1] << 8 | rgb[2])[3:]
 
     return f""" style="color: {h}\""""
+
+
+def generate_404(posts_dir, head, footer):
+    err = ERR_TEMPLATE_PATH.read_text(encoding="utf-8")
+    html = err.format(
+        head=head,
+        footer=footer
+    )
+
+    (posts_dir / "404.html").write_text(html, encoding="utf-8")
+
+    print("generated 404")
 
 
 def generate_index(posts, posts_dir, head, footer):
@@ -151,6 +166,7 @@ def build(source_dir, output_dir, is_dev):
             posts.append(generate_post(file, posts_dir, post_template, head, footer, private=True))
 
     generate_index(posts, posts_dir, head, footer)
+    generate_404(posts_dir, head, footer)
 
 
 if __name__ == "__main__":
