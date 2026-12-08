@@ -34,7 +34,11 @@ def generate_post(file, posts_dir, post_template, head, footer, private=False, h
     subtitle = lines[1].rstrip("\n")
     date = lines[2].rstrip("\n")
 
-    body_md = "".join(lines[3:]).replace("\\", "&#92;")
+    body_md = ("".join(lines[3:])
+        .replace("\\", "&#92;")
+        .replace("&#92;*", "\\*")
+        .replace("&#92;<", "&lt;")
+    )
     
     body_html = markdown.markdown(
         body_md,
