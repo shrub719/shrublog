@@ -147,7 +147,7 @@ def build(source_dir, output_dir, is_dev):
     footer = FOOTER_PATH.read_text(encoding="utf-8")
     
     posts = []
-    print("converting posts:")
+    print("generating posts:")
 
     for file in source_posts.iterdir():
         if file.suffix != ".md" or not file.is_file():
@@ -174,5 +174,5 @@ def build(source_dir, output_dir, is_dev):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1], sys.argv[2], sys.argv[-1]=="dev")
+    build(sys.argv[1], sys.argv[2], sys.argv[-1]=="--dev")
 
