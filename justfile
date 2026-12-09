@@ -15,7 +15,7 @@ setup: clean
     cp -r src/assets/** shrublog/assets/
 
 build: get-posts setup
-    python3 build/build.py ./src ./shrublog
+    python3 build/build.py
 
 publish:
     gh workflow run Publish
@@ -25,7 +25,10 @@ serve:
 
 [default]
 dev: setup
-    python3 ./build/build.py ./src ./shrublog --dev
+    python3 ./build/build.py --dev
+
+oneshot path:
+    python3 ./build/build.py --oneshot {{path}}
 
 alias upd := get-posts
 
