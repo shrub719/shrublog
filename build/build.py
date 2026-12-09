@@ -49,7 +49,13 @@ def generate_post(file, private=False, hidden=False, oneshot=False):
     if private or hidden: id = id + ".wip"
     if oneshot: id = "oneshot"
         
+    fav = False
+
     title = lines[0].rstrip("\n").lstrip("#").strip()
+    if title[0] == "🌱":
+        title = title[1:]
+        fav = True
+
     pre = "[private] " if private else "[hidden] " if hidden else "[oneshot] " if oneshot else ""
     title = pre + title
 
@@ -84,7 +90,7 @@ def generate_post(file, private=False, hidden=False, oneshot=False):
     
     print("    " + pre + id)
 
-    return id, title, subtitle, date, private, hidden
+    return id, title, subtitle, date, private, hidden, fav
 
 
 def generate_404():
@@ -120,6 +126,7 @@ def generate_index(posts):
             date = post[3],
             private = " private-post" if post[4] else "",
             hidden = " hidden-post" if post[5] else "",
+            fav = " fav-post" if post[6] else "",
             style = id_to_colour(post[0]) if not (post[4] or post[5]) else ""
         )
 

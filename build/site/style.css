@@ -229,6 +229,13 @@ div.post-list {
     div.hidden-post a {
         color: var(--aqua);
     }
+    
+    /*
+    div.fav-post {
+        background-color: var(--black);
+        border: 3px solid var(--grey);
+    }
+    */
 }
 
 pre.dog {
