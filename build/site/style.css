@@ -84,6 +84,7 @@ div.post {
         p {
             text-indent: 0;
             color: var(--hint);
+            margin: 12px 0 12px 0;
         }
 
         background-color: var(--grey);
@@ -162,8 +163,9 @@ div.post {
         }
     }
 
-    weak {
+    p.caption {
         color: var(--hint);
+        text-align: center;
     }
 
     div.footnote {
