@@ -1,4 +1,4 @@
-# The Shrublog [🌱](https://shrub719.github.io/shrublog/)
+<a href="https://shrub719.github.io/shrublog/"><h1><img src="./build/site/assets/logo.png" height="100"/></h1></a>
 
 The Shrublog is my blog, where I post about mathematics and write up some of my
 technical projects. Visit it [here](https://shrub719.github.io/shrublog/)!
