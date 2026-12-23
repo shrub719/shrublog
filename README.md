@@ -1,4 +1,4 @@
-<center><a href="https://shrub719.github.io/shrublog/"><img src="./build/site/assets/logo.png" height="100"/></a></center>
+<h1><a href="https://shrub719.github.io/shrublog/"><img src="./build/site/assets/logo.png" style="height: 100px; margin: auto;"/></a></h1>
 
 The Shrublog is my blog, where I post about mathematics and write up some of my
 technical projects. Visit it [here](https://shrub719.github.io/shrublog/)!
