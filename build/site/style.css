@@ -1,7 +1,29 @@
+@font-face {
+    font-family: shrSans;
+    src: url("/shrublog/assets/Ubuntu Regular.woff2");
+}
+
+@font-face {
+    font-family: shrSans;
+    src: url("/shrublog/assets/Ubuntu Bold.woff2");
+    font-weight: bold;
+}
+
+@font-face {
+    font-family: shrMono;
+    src: url("/shrublog/assets/Ubuntu Mono.woff2");
+}
+
+@font-face {
+    font-family: shrMono;
+    src: url("/shrublog/assets/Ubuntu Mono Bold.woff2");
+    font-weight: bold;
+}
+
 :root{
-    --body: "Ubuntu", sans-serif;
-    --heading: "Ubuntu Mono", monospace;
-    --code: "Ubuntu Mono", monospace;
+    --body: shrSans, sans-serif;
+    --heading: shrMono, monospace;
+    --code: shrMono, monospace;
 
     --green: MediumSeaGreen;
     --blue: CornflowerBlue;
@@ -13,6 +35,7 @@
     --subtle-hint: #777;
 
     font-size: 18px;
+    font-synthesis: style;
 }
 
 body {
