@@ -1,22 +1,22 @@
 @font-face {
     font-family: shrSans;
-    src: url("/assets/fonts/Ubuntu Regular.woff2");
+    src: url("/shrublog/assets/Ubuntu Regular.woff2");
 }
 
 @font-face {
     font-family: shrSans;
-    src: url("/assets/fonts/Ubuntu Bold.woff2");
+    src: url("/shrublog/assets/Ubuntu Bold.woff2");
     font-weight: bold;
 }
 
 @font-face {
     font-family: shrMono;
-    src: url("/assets/fonts/Ubuntu Mono.woff2");
+    src: url("/shrublog/assets/Ubuntu Mono.woff2");
 }
 
 @font-face {
     font-family: shrMono;
-    src: url("/assets/fonts/Ubuntu Mono Bold.woff2");
+    src: url("/shrublog/assets/Ubuntu Mono Bold.woff2");
     font-weight: bold;
 }
 
