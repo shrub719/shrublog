@@ -263,7 +263,7 @@ div.post-list {
     }
     
     div.fav-post {
-        background-image: linear-gradient(to bottom, var(--black) -20%, var(--grey) 20%, var(--green) 750%);
+        background-image: linear-gradient(to bottom, var(--black) -20%, var(--grey) 20%, var(--green) 1000%);
     }
 }
 
