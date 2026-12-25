@@ -38,7 +38,7 @@ def id_to_colour(id):
     return f""" style="color: {h}\""""
 
 
-def generate_post(file, private=False, hidden=False, oneshot=False):
+def generate_post(file, private=False, hidden=False):
     head = HEAD_PATH.read_text(encoding="utf-8")
     footer = FOOTER_PATH.read_text(encoding="utf-8")
     post_template = POST_TEMPLATE_PATH.read_text(encoding="utf-8")
@@ -47,7 +47,6 @@ def generate_post(file, private=False, hidden=False, oneshot=False):
     
     id = file.stem
     if private or hidden: id = id + ".wip"
-    if oneshot: id = "oneshot"
         
     fav = False
 
@@ -56,7 +55,7 @@ def generate_post(file, private=False, hidden=False, oneshot=False):
         title = title[1:]
         fav = True
 
-    pre = "[private] " if private else "[hidden] " if hidden else "[oneshot] " if oneshot else ""
+    pre = "[private] " if private else "[hidden] " if hidden else ""
     title = pre + title
 
     subtitle = lines[1].rstrip("\n")
@@ -199,8 +198,11 @@ def main():
             print("error: file does not exist")
             return
 
+        private = file.parent == SRC_PATH / "private"
+        hidden = file.parent == SRC_PATH / "hidden"
+
         print("generating post:")
-        generate_post(file, oneshot=True)
+        generate_post(file, private=private, hidden=hidden)
     else:
         build("--dev" in sys.argv)
 
