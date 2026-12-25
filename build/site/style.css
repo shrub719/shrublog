@@ -262,12 +262,9 @@ div.post-list {
         color: var(--aqua);
     }
     
-    /*
     div.fav-post {
-        background-color: var(--black);
-        border: 3px solid var(--grey);
+        background-image: linear-gradient(to bottom, var(--black) -20%, var(--grey) 20%, var(--green) 750%);
     }
-    */
 }
 
 pre.dog {
