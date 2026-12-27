@@ -14,10 +14,14 @@ setup: clean
     cp -r build/site/** shrublog/
     cp -r src/assets/** shrublog/assets/
 
-front: setup
+build-release: setup
     python3 ./build/build.py
 
-build: get-posts front
+[default]
+build-dev: setup
+    python3 ./build/build.py --dev
+
+build: get-posts build-release
 
 publish:
     gh workflow run Publish
@@ -25,12 +29,14 @@ publish:
 serve:
     python3 -m http.server
 
-[default]
-dev: setup
-    python3 ./build/build.py --dev
-
 oneshot path:
     python3 ./build/build.py --oneshot {{path}}
 
+reset-assets:
+    cd assets && git stash
+
 alias upd := get-posts
+alias dev := build-dev
+alias front := build-release
+alias reset := reset-assets
 

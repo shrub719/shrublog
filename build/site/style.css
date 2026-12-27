@@ -273,7 +273,7 @@ div.post-list {
     }
     
     div.fav-post {
-        background-image: linear-gradient(135deg, var(--grey) 80%, var(--green) 200%);
+        background-image: linear-gradient(140deg, var(--grey) 80%, var(--green) 200%);
 
         .fav-paw {
             display: block !important;
