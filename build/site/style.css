@@ -231,7 +231,6 @@ div.post-list {
         padding: 16px;
         margin: 16px;
         position: relative;
-        z-index: 0;
 
         h2 {
             margin-top: 0;
@@ -243,11 +242,9 @@ div.post-list {
         }
 
         p {
-            position: relative;
             margin-top: -5px;
             margin-left: 18px;
             color: var(--hint);
-            z-index: 2;
         }
         
         .date {
@@ -263,7 +260,6 @@ div.post-list {
             width: 75px;
             right: 16px;
             bottom: 16px;
-            z-index: 1;
             display: none;
         }
     }
@@ -277,6 +273,8 @@ div.post-list {
     }
     
     div.fav-post {
+        background-image: linear-gradient(135deg, var(--grey) 80%, var(--green) 200%);
+
         .fav-paw {
             display: block !important;
         }

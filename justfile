@@ -14,10 +14,10 @@ setup: clean
     cp -r build/site/** shrublog/
     cp -r src/assets/** shrublog/assets/
 
-front:
-    python3 build/build.py
+front: setup
+    python3 ./build/build.py
 
-build: get-posts setup front
+build: get-posts front
 
 publish:
     gh workflow run Publish
